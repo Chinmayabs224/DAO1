@@ -1,0 +1,421 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Join DAO with Governance Tokens",
+    "description": "Verify that a user can successfully join the DAO by acquiring the required governance tokens or meeting membership criteria.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the DAO membership page on the frontend."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to join the DAO with insufficient tokens."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the system denies membership due to insufficient tokens."
+      },
+      {
+        "type": "action",
+        "description": "Acquire sufficient governance tokens through wallet integration."
+      },
+      {
+        "type": "action",
+        "description": "Retry joining the DAO with sufficient tokens."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the user membership is successfully registered and confirmed by DAO governance module."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Proposal Submission by DAO Member",
+    "description": "Validate that registered DAO members can submit proposals through the frontend interface.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as a registered DAO member."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to the proposal submission page."
+      },
+      {
+        "type": "action",
+        "description": "Fill proposal form with valid data including title, description, and parameters."
+      },
+      {
+        "type": "action",
+        "description": "Submit the proposal."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the proposal is successfully recorded and reflects in the DAO governance module and blockchain state."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Voting Mechanisms: Token-Based Voting",
+    "description": "Ensure the voting process via token-based governance model functions correctly including voting, tallying and validation.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as a DAO member with tokens."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to active proposals."
+      },
+      {
+        "type": "action",
+        "description": "Cast a vote on a proposal using token-based voting."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify vote is registered correctly on the blockchain."
+      },
+      {
+        "type": "action",
+        "description": "Wait for voting period to end."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that votes are tallied correctly and results finalized in the governance module."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Voting Mechanisms: Reputation-Based and Delegated Voting",
+    "description": "Verify that reputation-based voting and delegated voting models allow members to vote or delegate correctly and results are computed accurately.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as a DAO member with reputation points."
+      },
+      {
+        "type": "action",
+        "description": "Cast votes using reputation-based voting on available proposals."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify votes recorded as per reputation weight."
+      },
+      {
+        "type": "action",
+        "description": "Delegate voting power to another member for a proposal."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify delegate votes are counted properly."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Proposal Automatic Execution on Success",
+    "description": "Check that successful proposals automatically trigger execution including treasury actions as per governance decisions.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Create and submit a proposal that directs treasury actions."
+      },
+      {
+        "type": "action",
+        "description": "Complete the voting period and ensure the proposal passes."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify automatic execution of the proposal instructions on the treasury and DAO state."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Frontend Multi-Platform Access",
+    "description": "Validate that the frontend interfaces on Flutter (mobile, desktop, web) and JavaScript web interfaces provide seamless and secure access to DAO features.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Access the DAO interface on desktop browser."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify full functionality and secure communication."
+      },
+      {
+        "type": "action",
+        "description": "Access the DAO interface on mobile app (Flutter based)."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify consistent UI, functionality and data sync."
+      },
+      {
+        "type": "action",
+        "description": "Access DAO on Flutter desktop app."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify feature parity and secure access."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "API Communication Stability via JSON-RPC",
+    "description": "Test that JSON-RPC API communication with the ProjectX blockchain is reliable, accurate and reflects blockchain state for DAO operations.",
+    "category": "integration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send API requests for submitting proposals, casting votes, querying DAO state and treasury."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm correct API responses and blockchain state synchronization."
+      },
+      {
+        "type": "action",
+        "description": "Simulate API failure and network delay conditions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify error handling, timeouts, and retries do not corrupt state."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Tokenomics Functionality and Vesting",
+    "description": "Verify token supply models, distribution, vesting schedules, and incentives operate as designed and aligned with stakeholder roles.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Check initial token supply and distribution correctness."
+      },
+      {
+        "type": "action",
+        "description": "Perform token transfers and verify balances update."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure vesting schedules restrict transfers as expected."
+      },
+      {
+        "type": "action",
+        "description": "Check incentive token awards via governance participation."
+      },
+      {
+        "type": "assertion",
+        "description": "Validate tokenomics updates in treasury and member balances."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Security Measures Against Unauthorized Access",
+    "description": "Ensure role-based access control, multi-signature wallet approval, and security audits prevent unauthorized actions and protect treasury.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Attempt treasury transactions without required multi-signatures."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transaction is rejected."
+      },
+      {
+        "type": "action",
+        "description": "Attempt proposal submission or voting without membership rights."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access is denied."
+      },
+      {
+        "type": "action",
+        "description": "Perform security audit tests with known vulnerability patterns."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify system detects and blocks attacks successfully."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "IPFS Integration for Off-Chain Data Storage",
+    "description": "Verify off-chain proposal document storage and retrieval via IPFS integration works correctly and maintains data integrity.",
+    "category": "integration",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Submit proposal with attached off-chain documents stored on IPFS."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm IPFS hashes stored on chain correctly."
+      },
+      {
+        "type": "action",
+        "description": "Retrieve and validate proposal documents from IPFS via frontend."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure integrity and availability of documents."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Scalability Under High Transaction Volume",
+    "description": "Test the system performance and reliability under high loads using Layer-2, sidechains and off-chain computations.",
+    "category": "performance",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate large number of concurrent proposal submissions and votes."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify system responsiveness and correct processing with no data loss."
+      },
+      {
+        "type": "action",
+        "description": "Measure transaction confirmation times and frontend update frequencies."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm performance is within acceptable thresholds."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Incident Response Procedure Effectiveness",
+    "description": "Validate that the incident response plan detects, contains, and recovers from security breaches or failures effectively.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate a security breach or attack scenario on the DAO system."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify alerts are triggered and appropriate roles are notified."
+      },
+      {
+        "type": "action",
+        "description": "Perform recovery operations as per incident response plan."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm system restoration, no loss of critical data, and resumption of normal operations."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "User Analytics and Dashboard Functionality",
+    "description": "Verify analytics dashboard correctly displays DAO metrics, proposals, voting results, and treasury status in real-time.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to analytics dashboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm real-time display of proposals, voting results, and treasury metrics."
+      },
+      {
+        "type": "action",
+        "description": "Generate activity by submitting proposals and voting."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify dashboard updates reflect recent activities."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Wallet Integration and Token Management",
+    "description": "Test wallet connection, token balance display, transfer functionality, and secure transaction signing.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Connect wallet through frontend."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify wallet connection success and token balance display."
+      },
+      {
+        "type": "action",
+        "description": "Initiate token transfer or voting transaction."
+      },
+      {
+        "type": "action",
+        "description": "Sign transaction securely via wallet interface."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm transaction processed and reflected on blockchain."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Error Handling for Invalid Proposal Submissions",
+    "description": "Ensure the system properly rejects proposals with invalid data and provides meaningful error messages.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Submit a proposal with missing required fields."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify rejection with appropriate validation error message."
+      },
+      {
+        "type": "action",
+        "description": "Submit a proposal with invalid parameter values."
+      },
+      {
+        "type": "assertion",
+        "description": "Check system prevents submission and notifies user."
+      }
+    ]
+  }
+]

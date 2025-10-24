@@ -1,0 +1,10 @@
+{
+  "title": "Test Proposal 2",
+  "description": "This is a second test proposal to verify the system works",
+  "proposal_type": 1,
+  "voting_type": 1,
+  "duration": 86400,
+  "threshold": 50,
+  "metadata_hash": "",
+  "private_key": "1123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+}
