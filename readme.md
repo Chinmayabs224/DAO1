@@ -131,7 +131,7 @@ This starts a multi-node network with:
 
 Open your browser and navigate to:
 ```
-http://localhost:9000
+  http://localhost:9000
 ```
 
 ### 3. Connect a Wallet

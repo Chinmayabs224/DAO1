@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  projectx-validator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: projectx-validator
+    ports:
+      - "3000:3000"
+      - "9000:9000"
+    environment:
+      - NODE_ID=VALIDATOR
+      - NODE_ENV=production
+    volumes:
+      - ./backend:/app/backend
+      - projectx-data:/data
+    restart: unless-stopped
+    networks:
+      - projectx-network
+
+  projectx-peer1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: projectx-peer1
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ID=PEER1
+      - NODE_ENV=production
+    volumes:
+      - ./backend:/app/backend
+    restart: unless-stopped
+    networks:
+      - projectx-network
+    depends_on:
+      - projectx-validator
+
+  projectx-peer2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: projectx-peer2
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ID=PEER2
+      - NODE_ENV=production
+    volumes:
+      - ./backend:/app/backend
+    restart: unless-stopped
+    networks:
+      - projectx-network
+    depends_on:
+      - projectx-validator
+
+  nginx:
+    image: nginx:alpine
+    container_name: projectx-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+    restart: unless-stopped
+    networks:
+      - projectx-network
+    depends_on:
+      - projectx-validator
+
+volumes:
+  projectx-data:
+
+networks:
+  projectx-network:
+    driver: bridge
